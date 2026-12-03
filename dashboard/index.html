@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="radar.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="kicker">Token launch radar · snapshot 14 Nov 2026</p>
+      <h1>Token Radar</h1>
+      <p class="lede">Protocols that record no token, ranked by what a token would be worth if the
+      protocol&rsquo;s record stayed as it is. Click any row for its detail and farm plan.</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div><dt>Board rows</dt><dd id="stat-rows">–</dd></div>
+      <div><dt>Watchlist covered</dt><dd id="stat-watch">–</dd></div>
+      <div><dt>Top implied value</dt><dd id="stat-top">–</dd></div>
+      <div><dt>Live tokens set aside</dt><dd id="stat-live">–</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-col" aria-label="Ranked board">
+    <div class="tabs" role="tablist" aria-label="Board view">
+      <button type="button" id="tab-pre" class="tab active" role="tab" aria-selected="true">Pre-token board</button>
+      <button type="button" id="tab-live" class="tab" role="tab" aria-selected="false">Already trading</button>
+    </div>
+
+    <form class="controls" id="controls" action="#" onsubmit="return false">
+      <label class="field grow">Search
+        <input type="search" id="q" placeholder="Name or slug…" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="cat"><option value="all">All categories</option></select>
+      </label>
+      <label class="field">TVL band
+        <select id="tvl">
+          <option value="all">All TVL</option>
+          <option value="big">$1B and up</option>
+          <option value="mid">$100M – $1B</option>
+          <option value="small">$10M – $100M</option>
+          <option value="tiny">Under $10M</option>
+        </select>
+      </label>
+      <button type="button" class="reset" id="reset">Reset filters</button>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th data-sort="rank" class="num sorted-desc">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th data-sort="tvl" class="num">TVL</th>
+          <th data-sort="change" class="num">7-day</th>
+          <th data-sort="age" class="num">Age</th>
+          <th data-sort="implied" class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+    </div>
+
+    <section class="model-note" aria-label="How the value is modelled">
+      <h2>How the value is modelled</h2>
+      <p>Implied value follows only from the snapshot&rsquo;s own figures — TVL, its 7-day change,
+      and how long the protocol has run with no token — never from a hardcoded list of names.
+      Protocols whose token already trades are shown separately, at the market&rsquo;s own value.</p>
+      <p class="formula"><code>implied = round(TVL^0.85 × 0.28 × growth × maturity × breadth)</code></p>
+      <p>growth is 1 + the winsorised 7-day change (−50%…+150%) × 0.80; maturity rises from 0.55 to
+      1.00 over four years with no token (unknown age counts as one year); breadth adds 5% per extra
+      chain, up to five. The “Already trading” tab lists protocols whose token already trades, at the
+      market&rsquo;s own value — they are never ranked on the pre-token board. A protocol records no
+      token — that is DefiLlama&rsquo;s record, never proof it has none. Nothing here predicts whether
+      or when a token is issued.</p>
+    </section>
+  </section>
+
+  <aside class="detail-col" id="detail" aria-label="Protocol detail" aria-live="polite">
+    <p class="detail-hint">Select a protocol to see its record, its model breakdown and how to farm it.</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>Source: DefiLlama protocols snapshot, 14 Nov 2026. Values are this radar&rsquo;s own claim, not a
+  prediction. Farm steps are general guidance, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="radar.js"></script>
+</body>
+</html>
