@@ -1,8 +1,8 @@
-[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
-[![rank](https://make.fun/badge/ruofanliu2027-cyber/makefun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01)
-[![reward](https://make.fun/badge/ruofanliu2027-cyber/makefun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
+# makefun-token-radar
 
-# Token Radar
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/ruofanliu2027-cyber/makefun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/ruofanliu2027-cyber/makefun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar: protocols that record no token, ranked by what a token would be worth if
 the protocol's record stayed as it is, each with a concrete farm plan. Built for the
@@ -26,7 +26,7 @@ the dashboard's "Already trading" tab, shown at the market's own value, never mi
 
 ## The board
 
-240 rows: all 40 protocols on the snapshot's watchlist, plus the 200 largest pre-token protocols
+183 rows: all 40 protocols on the snapshot's watchlist, plus 143 pre-token protocols
 below the watchlist floor (excluding exchanges, versioned pools and wrapped/staked/bridged
 products). Every row carries a six-step farm plan derived from the protocol's category, chains,
 TVL band and age, each step stating what it costs and how long it takes.
